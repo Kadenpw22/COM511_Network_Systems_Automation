@@ -61,14 +61,35 @@ Client devices were tested to verify IP addresses could be successfully allocate
 
 *Figure 9 - nslookup used to verify hostnames for resolution*
 
-
-
-
-
-
+Local DHCP services could allocate network configurations automatically to the 20 hot desks within each office, whilst reservations could provide consistent IP addresses for specific infrastructure when needed. BIND9 can support hostname resolution across Sirius' entire company. DHCP and DNs configurations that use ansible could be reused and altered for each new office that opens, reducing the need for manual configuration.
+Practical testing was conducted in a small contained virtual network, not across several offices. The practical environment didn't demonstrate redundant DHCP or DNS servers, meaning further tests would need to be done to see how services are affected by server unavailability. There would be a need for protection against threats like rogue DHCP servers, unauthorized modifications to DNS or any other network threats, and to see how they would react to these situations in a simulation. Further testing would also need to be done to see server resilience and the effect of performance when multiple offices are operating at the same time in real time.
 
 
 ## 5.0 Server Provisioning
+
+The objective was to demonstrate how new servers could be provisioned automatically over the network to reduce manual intervention for OS installation. The main technologies used were PXE, DHCP, TFTP, NFS and Ubuntu autoinstall. Successful testing would involve an unattended OS installation and then ansible deploying remote software.
+An ubuntu based pxe server and a client running rocky linux were used for the simulation. DHCP assigned the client machine network configuration settings and TFTP transferred the initial bootloader and files to start the network configuration. NFS provided access to resources and Nginx supported the delivery of web based provisioning. Ubuntu Autoinstall enabled the OS installation without need for manual intervention. The SSH keys allowed for a passwordless authentication between the pxe server and the client. Apache was installed on the client automatically by using the ansible inventory and the playbooks.
+DHCP, TFTP, NFS and Nginx were checked before initiating the pxe to make sure they were all operational. The client was successful in accessing the pxe biit menu and initiated the unattended ubuntu network installation, which was successful, leading to the client automatically shutting down. The ubuntu OS and network configurations were verified by checking the infrastructure works on the boot files and everything was deployed on the client machine cleanly. A passwordless authentication showed that the new server could be accessed remotely. The apache playbook was executed against the client and the infrastructure was checked to have been provisioned correctly with the right capacities. PXE and ansible show the possibility of integrating OS provisioning with automated configurations.
+
+<img width="470" height="527" alt="Screenshot 2026-11-29 214854" src="https://github.com/user-attachments/assets/70ee1127-6a83-4b5a-a505-4f0d93c7000c" />
+
+*Figure 10 - PXE configuration and service verification*
+
+<img width="455" height="293" alt="Screenshot 2026-11-29 231451" src="https://github.com/user-attachments/assets/455730a8-1dd1-4816-9712-fc34be56addf" />
+
+*Figure 11 - Apache playbook automatic deployment*
+
+<img width="469" height="389" alt="Screenshot 2026-11-29 231038" src="https://github.com/user-attachments/assets/09b29d4f-029b-4a74-a5a5-b3fd55337744" />
+
+*Figure 12 - Successful Apache deployment*
+
+<img width="460" height="395" alt="Screenshot 2026-11-29 223504" src="https://github.com/user-attachments/assets/8503be45-ffd5-43e2-983f-f28b683324fd" />
+
+*Figure 13 - Passwordless SSH*
+
+Automated provisioning could support Sirius' office expansion by helping preconfigure hardware with limited manual intervention. PXE can reduce the manual workload of configuring the two proxy servers and two head office servers per regional office. Unattended installations can help provide consistent OS deployment across newly provisioned infrastructure. Ansible can then apply specific configurations for each office and deploy the required services more efficiently.
+PXE relies on multiple services that interconnect, so individual errors in components can prevent installation. Traditional TFTP doesn't provide encryption or authentication, meaning isolated provisioning and access controls are required to maintain security. Network configurations and SSH key distribution still require manual intervention, so the entire workflow isn't completely zero-touch and does still add some administrative work as this will have to be done for every office. Simultaneous server provisioning, deployment between real sites and the performance under actual enterprise workload would still need to be tested.
+
 
 ## 6.0 Virtualisation and Containers
 
