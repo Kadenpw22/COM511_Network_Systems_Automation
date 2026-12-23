@@ -33,6 +33,13 @@ Practical testing involved a small number of VMs rather than a whole enterprise 
 
 ## 4.0 Networks
 
+The objective of networking was to demonstrate the implementation of automated IP address allocation and DNS resolution in a network environment within Linux. Dnsmasq is the technology used for DHCP and BIND9 is used for DNS. Successful testing showed that client devices could receive network configurations automatically and resolve domain names. 
+DHCP and DNS services were within the virtual environment during early practical sessions. Dnsmasq was configured to allocate automatic IP addresses within a defined range to client devices and reservations allowed specific devices to receive constant IP addresses based in their MAC address. BIND9 was configured to provide DNS resolution through defined DNS zones and records, like A records for hostname to address resolution or PTR records for reverse resolution. By using ansible, these configurations could be deployed, showing that network services can be managed through IaC.
+Client devices were tested to verify IP addresses could be successfully allocated using dnsmasq. Reservations were configured to assign consistent ip addresses to specific devices. Named-checkconf was executed to valudate the BIND9 configuration syntax. Nslookup was used to verify the hostnames could be resolved to the appropriate IP addresses. Reverse lookups help resolve IP addresses back to the hostnames. Successful testing showed the possibility of implementing network services automatically within the proposed infrastructure.
+
+
+
+
 ## 5.0 Server Provisioning
 
 ## 6.0 Virtualisation and Containers
