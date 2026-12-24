@@ -176,4 +176,25 @@ OpenNMS was tested using four monitored devices instead of a large network. Moni
 
 ## 9.0 Evaluation
 
-Practical implementation
+Practical implementation addressed a major amount of Sirius' automation and technical requirements. Overall, there are several strong areas of the practical implementation, including infrastructure automation, network services, server provisioning becoming automated, containerisation and centralised monitoring. In terms of partial strengths that weren't demonstrated fully, they include automated firewall configurations, VPN provisioning and automatic updates using Git. To fully show the link between the requirements and evidence, this has been curated within a table below.
+
+| Sirius requirements               | Practical evidence | PoC section | Status |
+| ----------------------------------| ------------------ | ----------- | ------ |
+| IaC                               | Ansible roles                                                                    and playbooks      |    3.0      | Demonstrated |
+| Automated DNS configs             | BIND9 and Ansible  |    4.0      | Demonstrated |
+| DHCP services                     | dnsmasq            |    4.0      | Demonstrated |
+| Automatic OS installation         | PXE and Ubuntu                                                                   Autoinstall        |    5.0      | Demonstrated
+| Automated Linux package deploy    | Ansible and Apache |  3.0 + 5.0  | Demonstrated
+| Virtualised Deployment            | Virtualbox and                                                                   Vagrant            |  2.0 + 6.0  | Demonstrated
+| Containerised Deployment          | Docker and Compose |     6.0     | Demonstrated
+| Container orchestration           | Kubernetes         |     6.0     | Demonstrated
+| Firewall implementation           | OPNsense           |     7.0     | Demonstrated
+| Site to Site VPN                  | OpenVPN testing    |     7.0     | Partially Demonstrated
+| SSH Key authentication            | ED25519 keys       |  5.0 + 7.0  | Demonstrated
+| Personal admin SSH keys           | Shared automation                                                                account testing    |     7.0     | Partially Demonstrated
+| Automated Firewall configuration  | OPNsense           |     7.0     | Not Demonstrated
+| Automated VPN provisioning        | OpenVPN            |     7.0     | Not Demonstrated
+| Centralised monitoring            | OpenNMS horizon    |     8.0     | Demonstrated
+| Distributed monitoring            | OpenNMS minion     |     8.0     | Demonstrated
+| Centralised automation management | SemaphoreUI        |     8.0     | Demonstrated
+| Automatic updates from Git        | Git and                                                                          SemaphoreUI        |     8.0     | Partially Demonstrated
