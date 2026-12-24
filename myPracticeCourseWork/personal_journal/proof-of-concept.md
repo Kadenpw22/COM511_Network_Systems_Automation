@@ -149,10 +149,31 @@ Configured firewall rules were tested to ascertain if permitted traffic could pa
 
 *Figure 23 - Test of VPN disconnection and reconnection*
 
-
-
+The firewalls could help protect the head and regional offices infrastructure during expansion. Encrypted VPN tunnels can enable the offices to communicate securely with central services. SSH key authentication could support secure remote administration without the need for constantly entering passwords. A reusable network and firewall configurations can reduce the admin workload and any inconsistencies with configurations as a new office opens every week.
+The security technologies were tested in a limited virtual environment rather than across offices. There was manual configuration needed with some firewall, certificate and VPN configurations, which can increase administrative workload. The SSH keys don't establish a zero trust policy just by themselves, meaning additional access controls and key management is needed. There is further testing required for automated firewall deployment, VPN provisioning and access restrictions on the network.
 
 ## 8.0 Monitoring and Centralised Management
 
+The objective was to demonstrate how network infrastructure could be monitored and managed centrally, reducing the need for manual device interaction by administrators. OpenNMS and SemaphoreUI were the main technologies investigated for network monitoring and centralised management for automation. Successful testing would show network device discovery, monitoring capabilities and centrally managed ansible playbook execution.
+OpenNMS Horizon was deployed within the virtual environment to examine network monitoring. PostgreSQL supported the storage of monitoring information and network device data. Minion helped monitor devices on remote networks, helping extend the monitoring further than just the local network. SNMP enabled OpenNMS to discover and collect monitoring information from devices on the network. In the practical configuration, there were 4 net snmp devices configured across local and remote networks, showing distributed monitoring.
+SemaphoreUI was deployed to provide a centralised web interface for managing ansible automation. A git repository was integrated into semaphoreUI, which allowed ansible playbooks to be accessed and executed whilst being version controlled. Inventories, authentication credentials and task templates were configured to determine which playbooks would be executed. Using SemaphoreUI, apache was able to be installed and removed successfully with password and ssh key based authentication. Scheduled task execution could support automated maintenance and software updates without requiring admin to manually execute the playbooks.
+The OpenNMS web interface was successfully accessed, showing that the monitoring platform was operational. Local devices enabled by snmp were able to be discovered using OpenNMS. Using the OpenNMS minion, remote devices could be discovered and monitored through the central horizon instance. The git repository and task templates for ansible were able to be configured using SemaphoreUI. As previously mentioned, Apache was able to be installed and removed suing SemaphoreUI, with the play recap and task history as evidence of this. The results of this show how feasible centrally monitored infrastructure could be for Sirius, along with being able to execute tasks without having to access each server individually.
+
+<img width="947" height="356" alt="Screenshot 2026-12-21 170733" src="https://github.com/user-attachments/assets/239fe4c3-3f14-4a37-a145-7ddd7bee1975" />
+
+*Figure 24 - Minion on OpenNMS dashboard*
+
+<img width="426" height="77" alt="Screenshot 2026-12-21 180806" src="https://github.com/user-attachments/assets/d091053c-51e9-41f0-a708-77ea8ba03cd3" />
+
+*Figure 25 - Example of Play Recap for SemaphoreUI*
+
+<img width="431" height="215" alt="Screenshot 2026-12-21 170549" src="https://github.com/user-attachments/assets/8156df81-646b-429b-aabd-5b810af2eb9d" />
+
+*Figure 27 - Nodes and locations on OpenNMS*
+
+OpenNMS Horizon could be deployed at Sirius' head office to provide centralised visibility of expanding infrastructure. OpenNMS minion can be support distributed monitoring across newly opened offices. SemaphoreUI can reduce manual admin work by enabling administrators to execute and schedule the ansible playbooks. Git integration and scheduled executions from ansible can support consistent sotware updates and config changes across Sirius.
+OpenNMS was tested using four monitored devices instead of a large network. Monitoring can identify issues with the infrastructure but cannot automatically resolve them. Centralised management shows dependencies for the availability of OpenNMS, network connection and SemaphoreUI. The manual initialisation and config troubleshooting required during session 7 shows the management platforms require administration. There is additional need for testing of scheduled software updates, alert accuracy and configuration rollbacks along with the availability of the service
+
 ## 9.0 Evaluation
 
+Practical implementation
