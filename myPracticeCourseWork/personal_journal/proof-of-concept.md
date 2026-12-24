@@ -93,10 +93,41 @@ PXE relies on multiple services that interconnect, so individual errors in compo
 
 ## 6.0 Virtualisation and Containers
 
+The objective was to demonstrate how virtualisation and containerisation could support infrastructure management and repeatable deployment of applications. Docker, Docker Compose and Kubernetes were the main focus of this testing for container deployment, orchestration and management. Successful tests showed accessible containerised applications, repeatable deployments and being able to to recover application instances and scale them.
+Docker was used to build and deploy containerised apache web servers. A dockerfile defined the application image and the required dependencies to allow for repeatable image creation. 2 apache containers were created using the same image, which demonstrates being able to deploy multiple application instances. Different host ports were mapped to port 80 in the containers to allow both apache instances to operate at the same time.
+Docker Compose extended the Docker testing by defining container configurations within YAML files. Application services, images, networking and port mapping can all be defined within the configuration file for Compose. Defined application services can be deployed simultaneously to reduce any need for individual Docker commands. Compose configurations were stored as code to support reusable deployment and version control.
+Kubernetes was used to investigate more advances container management and orchestration. A node.js application that was containerised was deployed within the kubernetes environment and YAMl manifests defined the namespaces, ConfigMap and deployment and service resources. A kubernetes service provided network access to the deployed application by acting as an entry point to route incoming traffic to a group of pods. Kubernetes can maintain a number of applications, replicas, scale deployment and replaced failed or deleted pods automatically.
+The docker image was built and verified before deploying the apache containers and docker ps showed that both containers ran at the same time. The apache instances were accessed through their mapped ports to show independent application instances. Compose configurations were executed with docker-compose.yml and the servers were validated using docker compose config. Kubernetes manifests were successfully applied and the node.js application was accessible. The number of application replicas was increased and verified to show how kubernetes scales successfully and a pod was deleted to demonstrate how kubernetes creates a replacement automatically to maintain the replica count needed.
+
+<img width="455" height="305" alt="Screenshot 2026-11-25 155325" src="https://github.com/user-attachments/assets/97ee121c-4513-48e2-a522-83ea86a35379" />
+
+*Figure 14 - Docker Images*
+
+<img width="722" height="203" alt="Screenshot 2026-11-25 155250" src="https://github.com/user-attachments/assets/1d09d33f-7d97-4180-a888-08d5b4841c6c" />
+
+*Figure 15 - Apache servers run simultaneously*
+
+<img width="468" height="314" alt="Screenshot 2026-12-21 163143" src="https://github.com/user-attachments/assets/aab91ef8-6444-4fcc-b25b-d26bf72598b5" />
+
+*Figure 16 - Successful Wordpress Connection using Compose*
+
+<img width="470" height="202" alt="Screenshot 2026-12-21 163358" src="https://github.com/user-attachments/assets/59785930-b841-4d37-9eb3-90402473cb89" />
+
+*Figure 17 - Image successfully built with compose command*
+
+<img width="422" height="431" alt="Screenshot 2026-12-22 102029" src="https://github.com/user-attachments/assets/8205822c-d3b7-44fd-aa9e-70c0bdf7b48b" />
+
+*Figure 18 - Successful website connection using Kubernetes*
+
+<img width="454" height="122" alt="Screenshot 2026-12-22 103416" src="https://github.com/user-attachments/assets/40184c40-a38c-4565-8d2f-8a3e321191ae" />
+
+*Figure 19 - Pods running simultaneously after scaling to 6*
+
+Containerisation could support the rising number of applications and services that Sirius will require as they expand. Multiple containers can operate on a single host, sharing the host kernel, which could reduce infrastructure overhead in comparison with separate VMs. Docker images and Compose configurations could support consistent application deployments across the offices as they open. Kubernetes can provide resilience and scalability if Sirius begins to grow enough, justifying the added complexity of Kubernetes.
+The containerised applications were only tested in a small lab environment instead of within an enterprise. The containers share the host operating system kernel, which adds potential security issues in terms of host vulnerabilities. Docker Compose doesn't provide multi host orchestration and automated failover like Kubernetes does natively. Kubernetes adds addition complexity, resource requirements and dependencies for configurations. Further testing would need to be done for application performance, recovery from host failure and security under the enterprise conditions.
 ## 7.0 Network Security
 
 ## 8.0 Monitoring and Centralised Management
 
 ## 9.0 Evaluation
 
-## 10.0 Conclusion
