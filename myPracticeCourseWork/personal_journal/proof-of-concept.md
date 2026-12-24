@@ -183,18 +183,22 @@ Practical implementation addressed a major amount of Sirius' automation and tech
 | IaC                               | Ansible roles                                                                    and playbooks      |    3.0      | Demonstrated |
 | Automated DNS configs             | BIND9 and Ansible  |    4.0      | Demonstrated |
 | DHCP services                     | dnsmasq            |    4.0      | Demonstrated |
-| Automatic OS installation         | PXE and Ubuntu                                                                   Autoinstall        |    5.0      | Demonstrated
-| Automated Linux package deploy    | Ansible and Apache |  3.0 + 5.0  | Demonstrated
-| Virtualised Deployment            | Virtualbox and                                                                   Vagrant            |  2.0 + 6.0  | Demonstrated
-| Containerised Deployment          | Docker and Compose |     6.0     | Demonstrated
-| Container orchestration           | Kubernetes         |     6.0     | Demonstrated
-| Firewall implementation           | OPNsense           |     7.0     | Demonstrated
-| Site to Site VPN                  | OpenVPN testing    |     7.0     | Partially Demonstrated
-| SSH Key authentication            | ED25519 keys       |  5.0 + 7.0  | Demonstrated
-| Personal admin SSH keys           | Shared automation                                                                account testing    |     7.0     | Partially Demonstrated
-| Automated Firewall configuration  | OPNsense           |     7.0     | Not Demonstrated
-| Automated VPN provisioning        | OpenVPN            |     7.0     | Not Demonstrated
-| Centralised monitoring            | OpenNMS horizon    |     8.0     | Demonstrated
-| Distributed monitoring            | OpenNMS minion     |     8.0     | Demonstrated
-| Centralised automation management | SemaphoreUI        |     8.0     | Demonstrated
-| Automatic updates from Git        | Git and                                                                          SemaphoreUI        |     8.0     | Partially Demonstrated
+| Automatic OS installation         | PXE and Ubuntu                                                                   Autoinstall        |    5.0      | Demonstrated |
+| Automated Linux package deploy    | Ansible and Apache |  3.0 + 5.0  | Demonstrated |
+| Virtualised Deployment            | Virtualbox and                                                                   Vagrant            |  2.0 + 6.0  | Demonstrated |
+| Containerised Deployment          | Docker and Compose |     6.0     | Demonstrated |
+| Container orchestration           | Kubernetes         |     6.0     | Demonstrated |
+| Firewall implementation           | OPNsense           |     7.0     | Demonstrated |
+| Site to Site VPN                  | OpenVPN testing    |     7.0     | Partially Demonstrated |
+| SSH Key authentication            | ED25519 keys       |  5.0 + 7.0  | Demonstrated |
+| Personal admin SSH keys           | Shared automation                                                                account testing    |     7.0     | Partially Demonstrated |
+| Automated Firewall configuration  | OPNsense           |     7.0     | Not Demonstrated |
+| Automated VPN provisioning        | OpenVPN            |     7.0     | Not Demonstrated |
+| Centralised monitoring            | OpenNMS horizon    |     8.0     | Demonstrated |
+| Distributed monitoring            | OpenNMS minion     |     8.0     | Demonstrated |
+| Centralised automation management | SemaphoreUI        |     8.0     | Demonstrated |
+| Automatic updates from Git        | Git and                                                                          SemaphoreUI        |     8.0     | Partially Demonstrated |
+
+By combining PXE, SSH and ansible, the OS provisiong and software configurations were able to be implemented. Ansible playbooks, docker images, and declarative configuration files help with consistent and repeatable deployment for the infrastructure. OpenNMS and SemaphoreUI help with centralised infrastructure visibility and management of automation. By combining the capabilities, repetitive admin work is reduced when a new office is opened every week. Although individual technologies were demonstrated successfully, the complete proposition for the infrastructure was not tested as one single integrated system.
+The practical environments didn't replicate the number of servers, offices or network traffic that Sirius would typically experience in a real world enterprise setting. Most technologies were tested within separate lab environments instead of one connected infrastructure. Firewall configurations, VPN provisioning and SSH key distribution still need manual intervention, so the architecture is not 100% automated. Enterprise level redundancy, disaster recovery, failover and performance weren't tested comprehensively. Automatic Git updates and centralised authentication were areas needing more development. Automated network configuration using GNS3 and Ansible was not tested at all due to critical errors within the labs and insufficient evidence to produce testing, meaning this should be investigated and attempted to be integrated.
+Practical results provide evidence that support the feasibility of several components of the proposition. The implementation was not sufficiently validated for immediate enterprise deployment yet. Initial pilot deployment at the head office and one regional could help enable further testing before wider implementation. Further integration, security, resilience testing and scalability needs to be investigated before fully expanding across all offices as they open
