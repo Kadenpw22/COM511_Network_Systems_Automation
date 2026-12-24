@@ -127,6 +127,31 @@ Containerisation could support the rising number of applications and services th
 The containerised applications were only tested in a small lab environment instead of within an enterprise. The containers share the host operating system kernel, which adds potential security issues in terms of host vulnerabilities. Docker Compose doesn't provide multi host orchestration and automated failover like Kubernetes does natively. Kubernetes adds addition complexity, resource requirements and dependencies for configurations. Further testing would need to be done for application performance, recovery from host failure and security under the enterprise conditions.
 ## 7.0 Network Security
 
+The objective of this testing was to look at how network security controls and encrypted communications could be implemented to the infrastructure. OPNsense, OpenVPN and authentication using SSH keys support secure administration and connection. Successful testing would include network traffic being controlled, successful VPN connectivity and secure remote admin access. 
+OPNsense was tested and deployed as a virtual firewall in the lab. WAN and LAN interfaces were configured to separate internal and external traffic. Firewall rules were configured to control which traffic could pass between the network interfaces. Restricting any unnecessary traffic helps principle of least privilege.
+OpenVPN was configured with OPNsense to investigate encryption on network connection. A certificate authority was configured to help support authentication, with the VPN being configured alongside the firewall rules to permit authorised connection. An encrypted VPN tunnel protects information that travels across any untrusted networks.
+ED25519 SSH keys were generated and given to the Ubuntu client. Passwordless SSH authentication allowed ansible to communicate with the managed server. Previously in Section 5.0, non interactive SSH authentication was successfully demonstrated, and this section shows how SSH works in line with security more than automation.
+Configured firewall rules were tested to ascertain if permitted traffic could pass through. VPN connection status and tests were used to verify if the tunnel establishment was successful. In session 4, ssh -o BatchMode=yes was successfully executed to show non interactive authentication.
+
+<img width="755" height="127" alt="Screenshot 2026-12-22 140119" src="https://github.com/user-attachments/assets/b11bab27-3535-479a-a255-7e801e9dcb11" />
+
+*Figure 20 - Certificate authority and certificates*
+
+<img width="473" height="425" alt="Screenshot 2026-12-22 133919" src="https://github.com/user-attachments/assets/deb26553-7d95-41af-80ac-d412edebe6a0" />
+
+*Figure 21 - OPNsense dashboard*
+
+<img width="257" height="353" alt="Screenshot 2026-12-22 143720" src="https://github.com/user-attachments/assets/d829b5af-de58-4a6b-b45c-dbfd971f6eba" />
+
+*Figure 22 - OpenVPN connection*
+
+<img width="460" height="367" alt="Screenshot 2026-12-22 143734" src="https://github.com/user-attachments/assets/a74ddcfa-1e48-4e9c-b8dc-4056619de499" />
+
+*Figure 23 - Test of VPN disconnection and reconnection*
+
+
+
+
 ## 8.0 Monitoring and Centralised Management
 
 ## 9.0 Evaluation
